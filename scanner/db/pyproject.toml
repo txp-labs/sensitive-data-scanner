@@ -18,7 +18,7 @@ mysql = ["pymysql>=1.1"]
 sqlserver = ["pymssql>=2.3"]
 oracle = ["oracledb>=2.5"]
 mongodb = ["pymongo>=4.10"]
-snowflake = ["snowflake-connector-python>=3.12"]
+snowflake = ["snowflake-connector-python>=4.8.1"]
 databricks = ["databricks-sql-connector>=4.0"]
 # Findings to an EventBridge bus (FINDINGS_EVENT_BUS_ARN).
 aws = ["boto3>=1.40"]
