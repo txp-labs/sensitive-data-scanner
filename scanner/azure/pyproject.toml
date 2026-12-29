@@ -41,7 +41,7 @@ sql = ["mssql-python>=1.15"]
 postgresql = ["psycopg[binary]>=3.2"]
 mysql = ["pymysql>=1.1"]
 # Azure Cosmos DB for MongoDB (vCore), with an Entra token (MONGODB-OIDC).
-mongodb = ["pymongo>=4.10"]
+mongodb = ["pymongo>=4.18.3"]
 all = ["sensitive-data-scanner-azure[columnar,eventgrid,sql,postgresql,mysql,mongodb]"]
 
 [project.scripts]

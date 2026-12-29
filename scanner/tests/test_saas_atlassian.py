@@ -8,6 +8,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 from typing import Any
+from urllib.parse import urlsplit
 
 import pytest
 from jsonschema import Draft202012Validator
@@ -185,7 +186,7 @@ def test_oauth_rotates_its_refresh_token_and_byok(tmp_path: Path) -> None:
     doc = scan(st, s)
     assert st.oauth_posts[0]["refresh_token"] == "made-up-refresh-0"  # noqa: S105
     assert refresh.read_text() == "made-up-refresh-1"
-    assert all("api.atlassian.com" in c[1] for c in st.calls if "/wiki/" in c[1])
+    assert all(urlsplit(c[1]).hostname == "api.atlassian.com" for c in st.calls if "/wiki/" in c[1])
     f = doc["findings"][0]
     assert f["atRestEncryption"] == "customer_managed_key" and f["atRestKeyHash"] == key_hash(
         "byok-1"

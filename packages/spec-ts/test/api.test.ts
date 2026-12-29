@@ -17,6 +17,7 @@ import {
   promptRegex,
   redactTurns,
   toOriginal,
+  type Result,
   type Turn,
 } from '../src/index.ts';
 import { CLASSES_RAW, NORMALIZE_RAW } from '../src/spec.generated.ts';
@@ -68,6 +69,23 @@ test('redactTurns masks the original text of every part of a split value', () =>
   assert.equal(out[2], 'mm-hmm');
   assert.equal(out[3], '##########');
   assert.equal(out[4], '#######################.');
+});
+
+test('redactTurns refuses a result whose turn is not one of the turns, and leaves Array.prototype alone', () => {
+  const turns: Turn[] = [{ speaker: 'customer', text: 'five one two' }];
+  const [match] = classify(spec, [
+    { speaker: 'agent', text: 'And your social security number?' },
+    { speaker: 'customer', text: '512 43 7788' },
+  ]).matches;
+  for (const turn of ['__proto__', 7] as unknown as number[]) {
+    const result = { matches: [{ ...match!, parts: [{ ...match!.parts[0]!, turn, origStart: 0, origEnd: 1 }] }] };
+    try {
+      assert.throws(() => redactTurns(spec, turns, { result: result as unknown as Result }), RangeError);
+      assert.equal(Object.hasOwn(Array.prototype, 0), false);
+    } finally {
+      delete (Array.prototype as unknown[])[0];
+    }
+  }
 });
 
 test('armedClasses: what the next customer entry should be redacted as', () => {
