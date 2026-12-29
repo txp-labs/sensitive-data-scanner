@@ -6,6 +6,8 @@ bumps the minor version. Spec changes are listed under **Spec**.
 
 ## Unreleased
 
+## 0.7.1 — 2026-12-29
+
 ### Feature
 - **`HEALTH_DATA` in every deploy template.** The Azure template takes
   `healthData`, the Google Cloud module `health_data`, the SaaS ECS template
