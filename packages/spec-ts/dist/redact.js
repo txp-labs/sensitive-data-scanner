@@ -12,15 +12,19 @@ import { classify, promptClasses } from './conversation.js';
 export function redactTurns(spec, turns, options = {}) {
     const result = options.result ?? classify(spec, turns, options);
     const mask = options.mask ?? '#';
-    const units = turns.map((t) => t.text.split(''));
+    // By turn number in a Map: a result handed in by the caller can hold any `turn`, and an
+    // index such as "__proto__" on an array would write to Array.prototype.
+    const units = new Map(turns.map((t, i) => [i, t.text.split('')]));
     for (const m of result.matches) {
         for (const p of m.parts) {
-            const u = units[p.turn];
+            const u = units.get(p.turn);
+            if (!u)
+                throw new RangeError('the result does not belong to these turns');
             for (let i = p.origStart; i < p.origEnd; i++)
                 u[i] = mask;
         }
     }
-    return units.map((u) => u.join(''));
+    return Array.from(units.values(), (u) => u.join(''));
 }
 /**
  * The classes armed for the next customer turn after these turns: what a

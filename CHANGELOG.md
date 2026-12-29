@@ -13,6 +13,21 @@ bumps the minor version. Spec changes are listed under **Spec**.
   `HEALTH_DATA` (off, the default). In 0.7.0 only the AWS template had it; the
   other runners already read the variable.
 
+### Security
+- **Dependencies with published security advisories are updated**: `pypdf`
+  7.2.0 (a crafted PDF could loop or use excessive memory), `certifi`
+  2026.10.18 (drops root certificates whose keys were compromised), `pymongo`
+  4.18.3, `dnspython` 2.9.2, `pyasn1` 0.6.5, `oauthlib` 4.0.1 (with
+  `databricks-sql-connector` 4.11.0), `snowflake-connector-python` 4.8.1,
+  `filelock` 4.3.0 and `setuptools` 84.1.0. The Snowflake connector stays below
+  5, a rewrite that has not been tested here.
+- **`redactTurns` refuses a result that does not belong to its turns** (code
+  scanning, `js/prototype-polluting-assignment`): a `turn` that is not one of
+  the turns is now a `RangeError`; `"__proto__"` used to write to
+  `Array.prototype`.
+- The Amazon MQ (ActiveMQ) reader states TLS 1.2 as its minimum, which was
+  already Python's default (code scanning, `py/insecure-protocol`).
+
 ## 0.7.0 — 2026-11-01
 
 ### Feature

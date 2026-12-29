@@ -583,7 +583,9 @@ class StompBrowser:
     @staticmethod
     def _tls(host: str, port: int, timeout: float) -> Any:
         raw = create_connection((host, port), timeout=timeout)
-        return ssl.create_default_context().wrap_socket(raw, server_hostname=host)
+        context = ssl.create_default_context()
+        context.minimum_version = ssl.TLSVersion.TLSv1_2  # Python's default since 3.10, stated
+        return context.wrap_socket(raw, server_hostname=host)
 
     def _read(self) -> tuple[str, dict[str, str], bytes]:
         while True:

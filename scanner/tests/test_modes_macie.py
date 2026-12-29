@@ -41,10 +41,12 @@ def valid(doc: dict[str, Any]) -> None:
 
 
 def macie_finding(
-    fid: str, key: str, *, types: dict[str, int], updated: str = "2026-09-28T10:00:00Z"
+    fid: str, key: str, *, types: dict[str, int], updated: str | None = None
 ) -> dict[str, Any]:
     """A Macie finding as GetFindings returns it, with the occurrences Macie keeps (positions
-    into the object) and a title and description that could quote anything."""
+    into the object) and a title and description that could quote anything. Updated yesterday
+    unless told otherwise: a fixed date falls out of the importer's 90-day lookback."""
+    updated = updated or (dt.datetime.now(dt.UTC) - dt.timedelta(days=1)).isoformat()
     return {
         "id": fid,
         "category": "CLASSIFICATION",
