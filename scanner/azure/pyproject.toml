@@ -31,7 +31,7 @@ dependencies = [
 
 [project.optional-dependencies]
 # Columnar and data-lake formats (Parquet, ORC, zstd, Avro's snappy and zstandard).
-columnar = ["pyarrow>=21"]
+columnar = ["pyarrow>=26.0.1"]
 # Findings to an Event Grid topic (FINDINGS_EVENT_GRID_ENDPOINT).
 eventgrid = ["azure-eventgrid>=4.20"]
 # Azure SQL, SQL Managed Instance and Synapse SQL pools, with an Entra token

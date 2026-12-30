@@ -16,7 +16,7 @@ dependencies = [
 
 [project.optional-dependencies]
 # Columnar formats in attachments and files (Parquet, ORC, zstd, Avro's codecs).
-columnar = ["pyarrow>=21"]
+columnar = ["pyarrow>=26.0.1"]
 # The state in S3, and a federated token from AWS (sts:GetWebIdentityToken).
 aws = ["boto3>=1.43"]
 all = ["sensitive-data-scanner-saas[columnar,aws]"]
