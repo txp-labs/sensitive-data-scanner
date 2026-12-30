@@ -254,10 +254,9 @@ event-driven mode. Release notes:
 ## Contributing
 
 Issues are welcome: bugs, missed detections, false positives, stores you
-need. Please use made-up values only. **Pull requests from outside
-contributors open once our Contributor License Agreement completes legal
-review**; the [CLA](cla/INDIVIDUAL.md) is a draft until then. See
-[CONTRIBUTING.md](CONTRIBUTING.md).
+need. Pull requests are welcome too: add one sign-off line to each commit
+(`git commit -s`), and there is no agreement to sign. Please use made-up
+values only. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Reporting a security problem
 

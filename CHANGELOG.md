@@ -6,6 +6,13 @@ bumps the minor version. Spec changes are listed under **Spec**.
 
 ## Unreleased
 
+### Contributing
+- **Pull requests from outside contributors are open.** Each commit carries a
+  `Signed-off-by` line (`git commit -s`), which certifies the
+  [Developer Certificate of Origin](DCO). The draft individual and corporate
+  Contributor License Agreements are gone, and so is the check that asked for
+  them; a new check reads the sign-off line.
+
 ## 0.7.1 — 2026-12-29
 
 ### Feature

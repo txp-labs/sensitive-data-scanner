@@ -1,0 +1,38 @@
+# Every commit in a pull request from a fork carries its author's
+# Signed-off-by line, which certifies the Developer Certificate of Origin
+# (DCO). Branches in this repository are the maintainers' own and are exempt.
+name: Sign-off
+
+on:
+  pull_request:
+
+concurrency:
+  group: sign-off-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  sign-off:
+    name: Sign-off line on every commit
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Check the commits
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          HEAD_REPO: ${{ github.event.pull_request.head.repo.full_name }}
+        run: |
+          set -euo pipefail
+          if [ "$HEAD_REPO" = "$GITHUB_REPOSITORY" ]; then
+            echo "A branch in this repository: the maintainers' own, exempt."
+            exit 0
+          fi
+          python3 scripts/check_signoff.py "$BASE_SHA" "$HEAD_SHA"

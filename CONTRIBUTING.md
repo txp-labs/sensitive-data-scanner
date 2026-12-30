@@ -8,26 +8,45 @@ environments, so correctness and safety come first.
 - **Issues are welcome**: bugs, missed detections, false positives, new source
   adapters you need. Please never paste real sensitive data into an issue; use
   made-up values.
-- **Pull requests from outside contributors will open once our Contributor
-  License Agreement has completed legal review.** Until then, please open an
-  issue describing the change, and we'll pick it up with you.
+- **Pull requests are welcome.** Sign off each commit (below). For anything
+  larger than a small fix, please open an issue first, so we can agree on the
+  approach before you write it.
 - **Security problems:** see [SECURITY.md](SECURITY.md). Don't file them as
   issues.
 
-## Contributor License Agreement
+## Sign off your commits
 
-Before we can merge your first pull request, you'll be asked to agree to our
-Contributor License Agreement. It takes one comment on the pull request, once:
+There is no agreement to sign. Each commit carries one line, with your own
+name and email address:
 
-- **Individuals:** [cla/INDIVIDUAL.md](cla/INDIVIDUAL.md)
-- **On behalf of an employer:** your employer signs the
-  [Corporate CLA](cla/CORPORATE.md) once, then lists who may contribute.
+```
+Signed-off-by: Your Name <you@example.com>
+```
 
-**In plain words:** you keep the copyright in your contribution. You give
-txp-labs a broad, permanent license to use it, including under other licenses
-in the future, plus a patent license for it. It is a license, **not** a
-transfer of ownership. The agreement text is the binding version; this summary
-is only a guide.
+Git adds it for you with `-s`:
+
+```
+git commit -s
+```
+
+The line certifies the [Developer Certificate of Origin](DCO): in short, that
+you wrote the change, or otherwise have the right to submit it under this
+project's license. If your employer has rights to what you write, make sure you
+have its permission first. The certificate's text is the binding version; this
+summary is only a guide.
+
+Your contribution is licensed under the project's
+[Apache License 2.0](LICENSE), and you keep your copyright. Your name and email
+address stay in the public history. GitHub's `noreply` address is fine, as long
+as the commit and the sign-off line use the same one.
+
+A check on the pull request reads every commit. If you forgot the line, add it
+to all of your commits and push again:
+
+```
+git rebase --signoff origin/main
+git push --force-with-lease
+```
 
 ## Ground rules for changes
 
