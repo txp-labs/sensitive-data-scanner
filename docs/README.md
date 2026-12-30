@@ -49,7 +49,7 @@ detects, how it stays safe, and how proven each path is.
 
 ## Contributing and security
 
-- [CONTRIBUTING.md](../CONTRIBUTING.md): issues are welcome; outside pull
-  requests open once the Contributor License Agreement completes legal review.
+- [CONTRIBUTING.md](../CONTRIBUTING.md): issues and pull requests are
+  welcome; each commit carries a sign-off line.
 - [SECURITY.md](../SECURITY.md): report a vulnerability privately, never in a
   public issue.
