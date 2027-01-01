@@ -8,7 +8,7 @@
 
 FROM ghcr.io/astral-sh/uv:0.12.20@sha256:100047e74f30778ab704942321a09750d6158739573ff58bf3924085cc6cd2d8 AS uv
 
-FROM python:3.12-slim@sha256:f77ac9e44ae96ef2c90b8053ea08c31f8be030f824196b0ae4db6d462c84e51f AS build
+FROM python:3.12-slim@sha256:df5f432ededef71dda688441d1e57f631b2427541ac6cce5cf65da41745d3f76 AS build
 # binutils, for stripping debug symbols from shared libraries (build stage only).
 RUN apt-get update \
  && apt-get install -y --no-install-recommends binutils \
@@ -44,7 +44,7 @@ RUN cd scanner \
 #
 #   docker build --target db -t sensitive-data-scanner-db .
 #   docker build --target db --build-arg DB_EXTRAS="postgresql mysql" -t sds-db-slim .
-FROM python:3.12-slim@sha256:f77ac9e44ae96ef2c90b8053ea08c31f8be030f824196b0ae4db6d462c84e51f AS db-build
+FROM python:3.12-slim@sha256:df5f432ededef71dda688441d1e57f631b2427541ac6cce5cf65da41745d3f76 AS db-build
 ARG DB_EXTRAS="postgresql mysql sqlserver oracle mongodb snowflake databricks aws"
 RUN apt-get update \
  && apt-get install -y --no-install-recommends binutils \
@@ -70,7 +70,9 @@ RUN cd scanner \
  && cp /src/LICENSE /src/NOTICE /opt/app/licenses/ \
  && cp -r /src/third_party /opt/app/licenses/
 
-FROM python:3.12-slim@sha256:f77ac9e44ae96ef2c90b8053ea08c31f8be030f824196b0ae4db6d462c84e51f AS db
+FROM python:3.12-slim@sha256:df5f432ededef71dda688441d1e57f631b2427541ac6cce5cf65da41745d3f76 AS db
+# Debian's perl, which nothing here runs (advisories with no Debian fix).
+RUN dpkg --purge --force-depends --force-remove-essential perl-base
 LABEL org.opencontainers.image.source="https://github.com/txp-labs/sensitive-data-scanner" \
       org.opencontainers.image.description="Sensitive data scanner for databases hosted anywhere: read-only, findings only, never values" \
       org.opencontainers.image.licenses="Apache-2.0"
@@ -90,7 +92,7 @@ CMD ["scan"]
 # drivers for Azure's databases (mssql-python, psycopg, PyMySQL).
 #
 #   docker build --target azure -t sensitive-data-scanner-azure .
-FROM python:3.12-slim@sha256:f77ac9e44ae96ef2c90b8053ea08c31f8be030f824196b0ae4db6d462c84e51f AS azure-build
+FROM python:3.12-slim@sha256:df5f432ededef71dda688441d1e57f631b2427541ac6cce5cf65da41745d3f76 AS azure-build
 RUN apt-get update \
  && apt-get install -y --no-install-recommends binutils \
  && rm -rf /var/lib/apt/lists/*
@@ -115,12 +117,14 @@ RUN cd scanner \
  && cp /src/LICENSE /src/NOTICE /opt/app/licenses/ \
  && cp -r /src/third_party /opt/app/licenses/
 
-FROM python:3.12-slim@sha256:f77ac9e44ae96ef2c90b8053ea08c31f8be030f824196b0ae4db6d462c84e51f AS azure
+FROM python:3.12-slim@sha256:df5f432ededef71dda688441d1e57f631b2427541ac6cce5cf65da41745d3f76 AS azure
 # mssql-python's own ODBC driver links Kerberos and GSSAPI (it never uses them for an
 # Entra token, but the library must load).
 RUN apt-get update \
  && apt-get install -y --no-install-recommends libkrb5-3 libgssapi-krb5-2 \
  && rm -rf /var/lib/apt/lists/*
+# Debian's perl, which nothing here runs (advisories with no Debian fix).
+RUN dpkg --purge --force-depends --force-remove-essential perl-base
 LABEL org.opencontainers.image.source="https://github.com/txp-labs/sensitive-data-scanner" \
       org.opencontainers.image.description="Sensitive data scanner for Azure: a Container Apps job, read-only, findings only, never values" \
       org.opencontainers.image.licenses="Apache-2.0"
@@ -140,7 +144,7 @@ CMD ["scan"]
 # drivers for Cloud SQL and AlloyDB (psycopg, PyMySQL).
 #
 #   docker build --target gcp -t sensitive-data-scanner-gcp .
-FROM python:3.12-slim@sha256:f77ac9e44ae96ef2c90b8053ea08c31f8be030f824196b0ae4db6d462c84e51f AS gcp-build
+FROM python:3.12-slim@sha256:df5f432ededef71dda688441d1e57f631b2427541ac6cce5cf65da41745d3f76 AS gcp-build
 RUN apt-get update \
  && apt-get install -y --no-install-recommends binutils \
  && rm -rf /var/lib/apt/lists/*
@@ -165,7 +169,9 @@ RUN cd scanner \
  && cp /src/LICENSE /src/NOTICE /opt/app/licenses/ \
  && cp -r /src/third_party /opt/app/licenses/
 
-FROM python:3.12-slim@sha256:f77ac9e44ae96ef2c90b8053ea08c31f8be030f824196b0ae4db6d462c84e51f AS gcp
+FROM python:3.12-slim@sha256:df5f432ededef71dda688441d1e57f631b2427541ac6cce5cf65da41745d3f76 AS gcp
+# Debian's perl, which nothing here runs (advisories with no Debian fix).
+RUN dpkg --purge --force-depends --force-remove-essential perl-base
 LABEL org.opencontainers.image.source="https://github.com/txp-labs/sensitive-data-scanner" \
       org.opencontainers.image.description="Sensitive data scanner for Google Cloud: a Cloud Run job, read-only, findings only, never values" \
       org.opencontainers.image.licenses="Apache-2.0"
@@ -186,7 +192,7 @@ CMD ["scan"]
 # attachments, and boto3 for an S3 state and an AWS workload identity.
 #
 #   docker build --target saas -t sensitive-data-scanner-saas .
-FROM python:3.12-slim@sha256:f77ac9e44ae96ef2c90b8053ea08c31f8be030f824196b0ae4db6d462c84e51f AS saas-build
+FROM python:3.12-slim@sha256:df5f432ededef71dda688441d1e57f631b2427541ac6cce5cf65da41745d3f76 AS saas-build
 RUN apt-get update \
  && apt-get install -y --no-install-recommends binutils \
  && rm -rf /var/lib/apt/lists/*
@@ -210,7 +216,9 @@ RUN cd scanner \
  && cp /src/LICENSE /src/NOTICE /opt/app/licenses/ \
  && cp -r /src/third_party /opt/app/licenses/
 
-FROM python:3.12-slim@sha256:f77ac9e44ae96ef2c90b8053ea08c31f8be030f824196b0ae4db6d462c84e51f AS saas
+FROM python:3.12-slim@sha256:df5f432ededef71dda688441d1e57f631b2427541ac6cce5cf65da41745d3f76 AS saas
+# Debian's perl, which nothing here runs (advisories with no Debian fix).
+RUN dpkg --purge --force-depends --force-remove-essential perl-base
 LABEL org.opencontainers.image.source="https://github.com/txp-labs/sensitive-data-scanner" \
       org.opencontainers.image.description="Sensitive data scanner for SaaS tenants (Microsoft 365, Google Workspace, Slack, Atlassian): runs in the customer's environment, read-only, findings only, never values" \
       org.opencontainers.image.licenses="Apache-2.0"
@@ -225,7 +233,9 @@ CMD ["scan"]
 
 # ---------------------------------------------------------------------------
 # The Lambda image: the last stage, so a plain `docker build .` builds it.
-FROM python:3.12-slim@sha256:f77ac9e44ae96ef2c90b8053ea08c31f8be030f824196b0ae4db6d462c84e51f AS lambda
+FROM python:3.12-slim@sha256:df5f432ededef71dda688441d1e57f631b2427541ac6cce5cf65da41745d3f76 AS lambda
+# Debian's perl, which nothing here runs (advisories with no Debian fix).
+RUN dpkg --purge --force-depends --force-remove-essential perl-base
 LABEL org.opencontainers.image.source="https://github.com/txp-labs/sensitive-data-scanner" \
       org.opencontainers.image.description="Sensitive data scanner: findings only, never values" \
       org.opencontainers.image.licenses="Apache-2.0"

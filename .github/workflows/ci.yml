@@ -468,3 +468,14 @@ jobs:
               assert importlib.util.find_spec(mod) is None, mod
           print("ok")
           '
+
+      - name: No perl in any image
+        # Nothing here runs Debian's perl, and its advisories often have no Debian fix.
+        run: |
+          set -euo pipefail
+          for image in sensitive-data-scanner:ci sensitive-data-scanner-{db,azure,gcp,saas}:ci; do
+            docker run --rm --network none --entrypoint sh "${image}" -c '
+              if command -v perl; then exit 1; fi
+              if dpkg-query -W -f "\${db:Status-Status}\n" perl-base 2>/dev/null | grep -qx installed; then exit 1; fi
+            ' || { echo "perl is in ${image}"; exit 1; }
+          done
