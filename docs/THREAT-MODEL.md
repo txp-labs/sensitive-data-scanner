@@ -123,7 +123,7 @@ what is sent and how it is signed, and states what a receiver must check.
 | **T, E** | A poisoned dependency | Dependencies are locked with hashes (`scanner/uv.lock`; `--require-hashes` in the image build), base images are pinned by digest, and Dependabot proposes updates weekly as reviewable PRs. The core has few dependencies (Presidio, pypdf, PyYAML) and no cloud SDK | `test_the_core_depends_on_no_cloud_sdk`; the `Package` check builds from the lock |
 | **T** | An artifact is swapped after release | `SHA256SUMS` and SPDX SBOMs are attached to every release, and each image's digest is in the notes | (release workflow; residual, below) |
 | **S** | A look-alike image or repository | Digests in the release notes; the templates and deploy examples take an image digest | (residual, below) |
-| **T** | A secret is committed | gitleaks on every push and PR | the Secret Scan (gitleaks) check |
+| **T** | A secret is committed | gitleaks on every push to `main` and every PR, with the rules of the PR's base commit; an issue when a merge changes the rules | the Secret Scan (gitleaks) check |
 | **E** | The released code reads more than it says | The strict IAM tests hold the templates to the actions the code calls, and the code to the actions the templates allow | `test_every_aws_call_the_code_makes_is_allowed`, `test_every_environment_variable_is_one_the_code_reads` |
 
 ## Residual risks
