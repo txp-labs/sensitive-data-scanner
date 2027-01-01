@@ -46,13 +46,16 @@ pinned by digest.
      not.
 2. **Merge it once CI is green.** That covers Python, Node, Package, gitleaks
    and zizmor.
-3. **Tag the merge commit and push the tag:**
+3. **A maintainer tags the merge commit.** The repository's tag rules let
+   only a maintainer create a `v*` tag, and nobody can move or delete one, so
+   automation that merged the pull request stops here. With the merge commit's
+   full SHA:
 
    ```sh
-   git checkout main && git pull
-   git tag -a vX.Y.Z -m "vX.Y.Z"
-   git push origin vX.Y.Z
+   gh api repos/txp-labs/sensitive-data-scanner/git/refs -f ref=refs/tags/vX.Y.Z -f sha=<merge commit>
    ```
+
+   The answer includes `"ref": "refs/tags/vX.Y.Z"`, and the release starts.
 
 4. **Watch the Release workflow.**
    - `verify` fails unless the tag, both package versions and the changelog
