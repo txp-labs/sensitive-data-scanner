@@ -6,6 +6,8 @@ bumps the minor version. Spec changes are listed under **Spec**.
 
 ## Unreleased
 
+## 0.7.2 — 2027-01-01
+
 ### Contributing
 - **Pull requests from outside contributors are open.** Each commit carries a
   `Signed-off-by` line (`git commit -s`), which certifies the
