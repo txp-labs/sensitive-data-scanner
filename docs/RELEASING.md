@@ -41,6 +41,11 @@ pinned by digest.
      points the Launch Stack links in `README.md` and `docs/QUICKSTART.md`, and
      the `CodeS3Key` default of `deploy/scanner.yaml` and
      `deploy/estate-stackset.yaml`, at X.Y.Z. A test fails until it is run;
+   - recheck "Known and waiting for a fix" in [SECURITY.md](../SECURITY.md):
+     look each advisory up in Debian's security tracker, take off what the
+     new images fix, add any critical or high one that is still open, and set
+     the release and the date last checked. After the release, compare the list
+     with a scan of the published image;
    - optionally add `docs/release-notes/vX.Y.Z.md`, which the Release puts
      above the changelog section: what the release proves, and what it does
      not.
