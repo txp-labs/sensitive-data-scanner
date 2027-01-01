@@ -51,7 +51,7 @@ lambda = [
 # container image, not the Lambda zip: with pyarrow the zip would pass
 # Lambda's 250 MB unzipped limit (docs/ARCHITECTURE.md).
 columnar = [
-    "pyarrow>=21",
+    "pyarrow>=26.0.1",
 ]
 
 [tool.uv]

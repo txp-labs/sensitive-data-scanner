@@ -19,7 +19,7 @@ dependencies = [
 
 [project.optional-dependencies]
 # Columnar and data-lake formats (Parquet, ORC, zstd, Avro's snappy and zstandard).
-columnar = ["pyarrow>=21"]
+columnar = ["pyarrow>=26.0.1"]
 # Cloud SQL for PostgreSQL and AlloyDB, and Cloud SQL for MySQL, with IAM database
 # authentication (an access token as the password, over verified TLS).
 postgresql = ["psycopg[binary]>=3.2"]

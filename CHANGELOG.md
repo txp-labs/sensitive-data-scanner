@@ -13,6 +13,16 @@ bumps the minor version. Spec changes are listed under **Spec**.
   Contributor License Agreements are gone, and so is the check that asked for
   them; a new check reads the sign-off line.
 
+### Security
+- **`pyarrow` 26.0.1** (CVE-2026-111497, critical): a crafted Brotli stream,
+  which a Parquet file can hold, could write outside its buffer. The
+  Lambda, Azure, Google Cloud and SaaS images carry `pyarrow`; the Lambda zip
+  does not.
+- **Every image is built on the current Python 3.12 base** (Python 3.12.16),
+  with Debian's fixes for OpenSSL, glibc, zlib, PCRE2, shadow and apt.
+- **No image carries perl.** The scanner never ran it (CVE-2026-151128,
+  CVE-2026-151129 and CVE-2026-148636 have no Debian fix).
+
 ## 0.7.1 — 2026-12-29
 
 ### Feature
