@@ -1,3 +1,3 @@
 """Sensitive data scanner: findings only, never values."""
 
-__version__ = "0.7.1"
+__version__ = "0.7.2"
