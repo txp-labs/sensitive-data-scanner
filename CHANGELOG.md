@@ -10,6 +10,9 @@ bumps the minor version. Spec changes are listed under **Spec**.
 - **[SECURITY.md](SECURITY.md#known-and-waiting-for-a-fix) lists the known
   advisories that wait for a Debian fix**: six rated high, in the container
   images of 0.7.2.
+- **A pull request can't excuse its own secret.** The secret scan reads its
+  rules from the base commit, and ignores an inline `gitleaks:allow`. A merge
+  that changes the rules opens an issue for a maintainer.
 
 ## 0.7.2 — 2027-01-01
 
