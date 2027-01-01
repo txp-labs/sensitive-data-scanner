@@ -6,6 +6,11 @@ bumps the minor version. Spec changes are listed under **Spec**.
 
 ## Unreleased
 
+### Security
+- **[SECURITY.md](SECURITY.md#known-and-waiting-for-a-fix) lists the known
+  advisories that wait for a Debian fix**: six rated high, in the container
+  images of 0.7.2.
+
 ## 0.7.2 — 2027-01-01
 
 ### Contributing
