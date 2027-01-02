@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Tests the two secret scan scripts in throwaway repositories. Needs gitleaks.
+# Tests the secret scan scripts in throwaway repositories. Needs gitleaks.
 # The planted secret is made up, and is put together at run time so that this
 # file holds none.
 set -euo pipefail
@@ -81,6 +81,19 @@ expect_scan clean "a false positive whose exception has already merged"
 new_repo missing
 got=passed; "$here/secret-scan-pr.sh" 1111111111111111111111111111111111111111 "$(git rev-parse pr)" >/dev/null 2>&1 || got=refused
 report refused "$got" "a base commit that is not there"
+
+# The scan of the whole history.
+expect_history() { # <clean|found|refused> <name>
+  local got=clean out
+  out="$("$here/secret-scan-history.sh" 2>&1)" || got=found
+  if [ "$got" = found ] && grep -q '^::error::' <<< "$out"; then got=refused
+  elif [ "$got" = found ] && ! grep -q 'leaks found: [1-9]' <<< "$out"; then got="an error: $out"; fi
+  report "$1" "$got" "$2"
+}
+cd "$tmp/update"; expect_history clean "history: no secret"
+cd "$tmp/evil"; git checkout -q main; expect_history found "history: a secret inside a merge commit on another branch"
+mkdir "$tmp/notgit"; cd "$tmp/notgit"; expect_history refused "history: a folder git can't read"
+git init -q "$tmp/empty"; cd "$tmp/empty"; expect_history refused "history: a repository with no commits"
 
 # The alert, with a stand-in for gh that keeps what it was given.
 mkdir "$tmp/bin"
