@@ -74,6 +74,18 @@ expect_scan refused "a merge with more than two parents"
 new_repo zero; printf 'token = %s\n\0\n' "$secret" > config.txt; commit change
 expect_scan found "a secret in a file that a zero byte makes binary"
 
+new_repo gzip; echo "token = $secret" > config.txt; gzip config.txt; commit change
+expect_scan found "a secret in a .gz file"
+
+new_repo targz; echo "token = $secret" > config.txt; tar -czf config.tar.gz config.txt; rm config.txt; commit change
+expect_scan found "a secret in a .tar.gz file"
+
+new_repo zip; echo "token = $secret" > config.txt; zip -q config.zip config.txt; rm config.txt; commit change
+expect_scan found "a secret in a .zip file"
+
+new_repo cleantar; echo nothing > notes.txt; tar -czf notes.tar.gz notes.txt; commit change
+expect_scan clean "an archive with no secret"
+
 new_repo merged; git checkout -q main; allow_all; commit rules; git checkout -q -B pr
 echo "token = $secret" > config.txt; commit change
 expect_scan clean "a false positive whose exception has already merged"
@@ -92,6 +104,8 @@ expect_history() { # <clean|found|refused> <name>
 }
 cd "$tmp/update"; expect_history clean "history: no secret"
 cd "$tmp/evil"; git checkout -q main; expect_history found "history: a secret inside a merge commit on another branch"
+cd "$tmp/targz"; expect_history found "history: a secret in an archive"
+cd "$tmp/zero"; expect_history found "history: a secret in a file that a zero byte makes binary"
 mkdir "$tmp/notgit"; cd "$tmp/notgit"; expect_history refused "history: a folder git can't read"
 git init -q "$tmp/empty"; cd "$tmp/empty"; expect_history refused "history: a repository with no commits"
 

@@ -12,8 +12,8 @@ bumps the minor version. Spec changes are listed under **Spec**.
   images of 0.7.2.
 - **A pull request can't excuse its own secret.** The secret scan reads its
   rules from the base commit, and ignores an inline `gitleaks:allow`. It also
-  reads merge commits and files that look binary. A merge that changes the
-  rules opens an issue for a maintainer.
+  reads merge commits, files that look binary and compressed archives. A merge
+  that changes the rules opens an issue for a maintainer.
 
 ## 0.7.2 — 2027-01-01
 
