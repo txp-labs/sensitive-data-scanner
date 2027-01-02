@@ -11,8 +11,9 @@ bumps the minor version. Spec changes are listed under **Spec**.
   advisories that wait for a Debian fix**: six rated high, in the container
   images of 0.7.2.
 - **A pull request can't excuse its own secret.** The secret scan reads its
-  rules from the base commit, and ignores an inline `gitleaks:allow`. A merge
-  that changes the rules opens an issue for a maintainer.
+  rules from the base commit, and ignores an inline `gitleaks:allow`. It also
+  reads merge commits and files that look binary. A merge that changes the
+  rules opens an issue for a maintainer.
 
 ## 0.7.2 — 2027-01-01
 
