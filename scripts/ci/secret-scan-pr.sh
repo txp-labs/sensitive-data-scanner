@@ -29,7 +29,19 @@ else
   echo "Rules: gitleaks' own (no .gitleaks.toml at the base commit)"
 fi
 
+# Plain "git log -p" shows nothing for a merge commit, and nothing for a file
+# that a zero byte makes binary. --remerge-diff (git 2.36 or later) shows what
+# was added in a merge by hand, and --text shows every file. git has no such
+# view of a merge with more than two parents, so that is refused.
+if [ -n "$(git rev-list --min-parents=3 "${base}..${head}")" ]; then
+  echo "::error::A merge with more than two parents can't be scanned. Merge one branch at a time."
+  exit 1
+fi
+range=(--remerge-diff --text "${base}..${head}")
+
 echo "Scanning: ${base}..${head}"
 cd "$tmp/base"
-gitleaks git . --config "$config" --log-opts="${base}..${head}" \
+# gitleaks reports "no leaks found" when git fails, so try git by itself first.
+git log -p "${range[@]}" >/dev/null || { echo "::error::git could not read the commits."; exit 1; }
+gitleaks git . --config "$config" --log-opts="${range[*]}" \
   --ignore-gitleaks-allow --redact --no-banner --verbose

@@ -22,10 +22,11 @@ new_repo() { # a repository with one commit, and a branch "pr" checked out
 commit() { git add -A && git commit -q -m "$1"; }
 allow_all() { printf '[extend]\nuseDefault = true\n[allowlist]\npaths = ["""config.txt"""]\n' > .gitleaks.toml; }
 
-expect_scan() { # <clean|found> <name>
+expect_scan() { # <clean|found|refused> <name>
   local got=clean out
   out="$("$here/secret-scan-pr.sh" "$(git rev-parse main)" "$(git rev-parse pr)" 2>&1)" || got=found
-  if [ "$got" = found ] && ! grep -q 'leaks found: [1-9]' <<< "$out"; then got="an error: $out"; fi
+  if [ "$got" = found ] && grep -q '^::error::' <<< "$out"; then got=refused
+  elif [ "$got" = found ] && ! grep -q 'leaks found: [1-9]' <<< "$out"; then got="an error: $out"; fi
   report "$1" "$got" "$2"
   if grep -qF "$secret" <<< "$out"; then report redacted shown "$2: value"; fi
 }
@@ -54,6 +55,24 @@ expect_scan found "a secret ignored by fingerprint in the same pull request"
 
 new_repo attributes; echo "token = $secret" > config.txt; echo 'config.txt -diff' > .gitattributes; commit change
 expect_scan found "a secret in a file marked -diff in the same pull request"
+
+start_merge() { # merges main, and any branch named, into pr without committing
+  git checkout -q main; echo main > main.txt; commit main; git checkout -q pr
+  echo more >> README; commit change
+  git merge -q --no-commit --no-ff main "$@" >/dev/null 2>&1
+}
+new_repo evil; start_merge; echo "token = $secret" > config.txt; commit merge
+expect_scan found "a secret added inside a merge commit"
+
+new_repo update; start_merge; commit merge
+expect_scan clean "an ordinary merge of main"
+
+new_repo octopus; git checkout -q -b side main; echo side > side.txt; commit side
+start_merge side; echo "token = $secret" > config.txt; commit merge
+expect_scan refused "a merge with more than two parents"
+
+new_repo zero; printf 'token = %s\n\0\n' "$secret" > config.txt; commit change
+expect_scan found "a secret in a file that a zero byte makes binary"
 
 new_repo merged; git checkout -q main; allow_all; commit rules; git checkout -q -B pr
 echo "token = $secret" > config.txt; commit change
